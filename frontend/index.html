@@ -1,0 +1,161 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Student CGPA Predictor – BSc CS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+</head>
+  <body>
+    <div class="background-pattern"></div>
+
+    <div class="page">
+      <header class="page-header">
+        <div class="header-content">
+          <h1 class="glitch" data-text="Student CGPA Predictor">
+            Student CGPA Predictor
+          </h1>
+          <p class="page-subtitle">
+            <span class="subtitle-icon">🎓</span>
+            Bachelor of Computer Science · 5 Subjects · Comprehensive Grading
+            System
+          </p>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Powered by ML + Rule-based grading
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- LEFT:  FORM -->
+        <section class="card glass-card">
+          <header class="card-header">
+            <div>
+              <h2 class="card-title">
+                <span class="title-icon">📝</span>
+                Enter Marks for 5 Subjects
+              </h2>
+              <p class="card-subtitle">
+                Each subject graded out of 100 · Quiz (15) · Midterm (25) ·
+                Assignment (10) · Final (40) · Participation (10)
+              </p>
+            </div>
+          </header>
+
+          <form id="subjects-form" novalidate>
+            <div class="table-container">
+              <div class="table-wrapper">
+                <table class="subject-table">
+                  <thead>
+                    <tr>
+                      <th class="subject-col">
+                        <div class="th-content">Subject</div>
+                      </th>
+                      <th>
+                        <div class="th-content">
+                          Quiz
+                          <span class="hint">0–15</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="th-content">
+                          Midterm
+                          <span class="hint">0–25</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="th-content">
+                          Assignment
+                          <span class="hint">0–10</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="th-content">
+                          Final
+                          <span class="hint">0–40</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="th-content">
+                          Participation
+                          <span class="hint">0–10</span>
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="subjects-body">
+                    <!-- Rows inserted by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn secondary" id="reset-btn">
+                <span class="btn-icon">↺</span>
+                Reset
+              </button>
+              <button type="submit" class="btn primary" id="predict-btn">
+                <span class="btn-icon">✨</span>
+                Predict Overall CGPA
+                <span class="btn-shine"></span>
+              </button>
+            </div>
+
+            <div id="status" class="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- RIGHT:  RESULTS -->
+        <section class="card glass-card">
+          <header class="card-header">
+            <div>
+              <h2 class="card-title">
+                <span class="title-icon">📊</span>
+                Results
+              </h2>
+              <p class="card-subtitle">
+                Subject-wise grades and overall CGPA analysis
+              </p>
+            </div>
+          </header>
+
+          <div class="results">
+            <div class="overall">
+              <h3>Overall CGPA</h3>
+              <div class="cgpa-display">
+                <div class="overall-row">
+                  <span class="overall-label">Rule-based CGPA:</span>
+                  <span id="rule-cgpa" class="overall-value cgpa-number"
+                    >–</span
+                  >
+                </div>
+                <div class="overall-row accent-row">
+                  <span class="overall-label">Model Predicted CGPA:</span>
+                  <span id="model-cgpa" class="overall-value cgpa-number accent"
+                    >–</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="subjects-results">
+              <div class="subjects-results-header">
+                <h3>Subject Breakdown</h3>
+                <p class="card-subtitle">
+                  Detailed performance analysis for each subject
+                </p>
+              </div>
+              <div class="subjects-grid" id="subjects-results">
+                <!-- Filled via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

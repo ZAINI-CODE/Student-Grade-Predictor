@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+env/
+venv/
+.venv/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data (large, don't track)
+data/raw/*
+data/processed/*
+data/samples/*
+
+# Models
+models/*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
